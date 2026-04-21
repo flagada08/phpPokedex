@@ -3,19 +3,16 @@
 namespace Pokedex\Controllers;
 
 use Pokedex\Services\PokemonService;
-use Pokedex\Core\Router;
 use Pokedex\Core\View;
 
 class PokemonController
 {
 
     private PokemonService $service;
-    private Router $router;
 
     public function __construct()
     {
         $this->service = new PokemonService();
-        $this->router = new Router();
     }
 
     public function index()
@@ -40,8 +37,9 @@ class PokemonController
     public function byType($id)
     {
         $pokemons = $this->service->getByType($id);
-        $router = $this->router;
-        $baseUri = '';
-        require __DIR__ . '/../../views/type/list.php';
+
+        View::render('type/list', [
+            'pokemons' => $pokemons
+        ]);
     }
 }
